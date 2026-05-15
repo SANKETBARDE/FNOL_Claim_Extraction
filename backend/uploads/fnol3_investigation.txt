@@ -1,0 +1,20 @@
+Policy Number: POL77777
+Policyholder Name: Arjun Patel
+Effective Dates: 01-01-2026 to 01-01-2027
+
+Incident Date: 14-05-2026
+Incident Time: 11:15 PM
+Location: Mumbai
+Description: Accident appears staged and inconsistent according to witnesses.
+
+Claimant: Arjun Patel
+Third Parties: Unknown
+Contact Details: arjun@gmail.com | 9988776655
+
+Asset Type: SUV
+Asset ID: MH12AA1111
+Estimated Damage: 85000
+
+Claim Type: Vehicle
+Attachments: CCTV footage attached
+Initial Estimate: 90000

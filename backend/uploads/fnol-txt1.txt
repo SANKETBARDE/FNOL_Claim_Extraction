@@ -1,0 +1,20 @@
+Policy Number: POL12345
+Policyholder Name: Rahul Sharma
+Effective Dates: 01-01-2026 to 01-01-2027
+
+Incident Date: 12-05-2026
+Incident Time: 10:30 AM
+Location: Bangalore
+Description: Minor collision with divider during parking.
+
+Claimant: Rahul Sharma
+Third Parties: None
+Contact Details: rahul@gmail.com | 9876543210
+
+Asset Type: Car
+Asset ID: KA01AB1234
+Estimated Damage: 18000
+
+Claim Type: Vehicle
+Attachments: Photos Attached
+Initial Estimate: 20000

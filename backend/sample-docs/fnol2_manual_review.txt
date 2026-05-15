@@ -1,0 +1,20 @@
+Policy Number:
+Policyholder Name: Sneha Verma
+Effective Dates: 01-03-2026 to 01-03-2027
+
+Incident Date: 10-05-2026
+Incident Time:
+Location: Mysore
+Description: Rear-end collision at traffic signal.
+
+Claimant: Sneha Verma
+Third Parties: Ramesh Kumar
+Contact Details:
+
+Asset Type: Car
+Asset ID: KA09XY9876
+Estimated Damage: 40000
+
+Claim Type: Vehicle
+Attachments:
+Initial Estimate: 42000
