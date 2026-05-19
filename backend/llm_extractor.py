@@ -220,7 +220,7 @@ Route options:
 - Investigation Flag: use when fraud, staged loss, inconsistent facts, suspicious activity, theft with suspicious facts, hit-and-run needing investigation, or material contradictions appear.
 - Manual Review: use when critical information is missing or the claim cannot be confidently processed automatically.
 - Specialist Queue: use for injury, bodily harm, medical treatment, complex liability, commercial auto complexity, multi-vehicle losses, or third-party property damage.
-- Fast-track: use for straightforward low-complexity claims with no injuries and low estimated damage below 25000, such as clean rear-end property damage, glass-only vandalism, or hail damage.
+- Fast-track: use for straightforward low-complexity claims with no injuries and low estimated damage below USD 25,000, such as clean rear-end property damage, glass-only vandalism, or hail damage.
 - Standard Queue: use for complete claims that do not meet fast-track, injury/specialist, manual review, or investigation criteria.
 
 Decision requirements:

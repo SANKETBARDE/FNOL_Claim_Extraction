@@ -3,7 +3,14 @@ def clean_amount(amount):
         return None
 
     try:
-        return int(str(amount).replace(",", "").replace("₹", "").strip())
+        clean_value = (
+            str(amount)
+            .replace(",", "")
+            .replace("$", "")
+            .replace("USD", "")
+            .strip()
+        )
+        return int(float(clean_value))
     except ValueError:
         return None
 
@@ -36,7 +43,7 @@ def route_claim(fields, missing_fields):
     if estimated_damage is not None and estimated_damage < 25000:
         return {
             "route": "Fast-track",
-            "reasoning": "Estimated damage is below ₹25,000.",
+            "reasoning": "Estimated damage is below $25,000.",
         }
 
     return {

@@ -41,7 +41,7 @@ An intelligent insurance claim processing system that extracts, validates, class
 
 | Condition | Route |
 |---|---|
-| Estimated damage < ₹25,000 | Fast-track |
+| Estimated damage < $25,000 | Fast-track |
 | Missing mandatory fields | Manual Review |
 | Fraud keywords detected | Investigation Flag |
 | Claim type = Injury | Specialist Queue |
@@ -53,6 +53,18 @@ An intelligent insurance claim processing system that extracts, validates, class
 
 - PDF
 - TXT
+
+---
+
+# Sample Documents
+
+Sample FNOL PDFs are included in:
+
+```text
+backend/sample-docs/
+```
+
+Use these files from the upload screen to test extraction, PDF preview, Gemini routing, claim history, and dashboard analytics.
 
 ---
 
@@ -72,7 +84,7 @@ fnol-project/
 │   ├── requirements.txt
 │   ├── data/
 │   ├── uploads/
-│   └── sample_docs/
+│   └── sample-docs/
 │
 ├── public/
 ├── src/
@@ -213,7 +225,7 @@ http://localhost:5173
   },
   "missingFields": [],
   "recommendedRoute": "Fast-track",
-  "reasoning": "Estimated damage is below ₹25,000.",
+  "reasoning": "Estimated damage is below $25,000.",
   "extractionMethod": "gemini",
   "llmStatus": {
     "usedGemini": true,
