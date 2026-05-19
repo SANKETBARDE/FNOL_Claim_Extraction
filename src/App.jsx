@@ -12,6 +12,25 @@ import {
 } from "lucide-react";
 import "./App.css";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
+const formatProcessedAt = (processedAt) => {
+  if (!processedAt) return "N/A";
+
+  const date = new Date(processedAt);
+  return Number.isNaN(date.getTime()) ? processedAt : date.toLocaleString();
+};
+
+const getRouteClass = (route) => {
+  if (!route) return "";
+  if (route.includes("Fast")) return "fast";
+  if (route.includes("Manual")) return "manual";
+  if (route.includes("Investigation")) return "investigation";
+  if (route.includes("Specialist")) return "specialist";
+  return "standard";
+};
+
 function App() {
   const [file, setFile] = useState(null);
   const [result, setResult] = useState(null);
@@ -20,10 +39,16 @@ function App() {
   const [activePage, setActivePage] = useState("upload");
 
   useEffect(() => {
-    const savedHistory = localStorage.getItem("fnolHistory");
-    if (savedHistory) {
-      setHistory(JSON.parse(savedHistory));
-    }
+    const loadHistory = async () => {
+      try {
+        const response = await axios.get(`${API_BASE_URL}/claims`);
+        setHistory(response.data);
+      } catch (error) {
+        console.error("Unable to load claim history.", error);
+      }
+    };
+
+    loadHistory();
   }, []);
 
   const handleUpload = async () => {
@@ -39,23 +64,21 @@ function App() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/process-fnol",
+        `${API_BASE_URL}/process-fnol`,
         formData
       );
 
+      if (response.data.error) {
+        alert(response.data.error);
+        return;
+      }
+
       setResult(response.data);
 
-      const savedClaim = {
-        id: Date.now(),
-        fileName: file.name,
-        processedAt: new Date().toLocaleString(),
-        ...response.data,
-      };
-
-      const updatedHistory = [savedClaim, ...history];
-
-      setHistory(updatedHistory);
-      localStorage.setItem("fnolHistory", JSON.stringify(updatedHistory));
+      setHistory((currentHistory) => [
+        response.data,
+        ...currentHistory.filter((claim) => claim.id !== response.data.id),
+      ]);
       setActivePage("upload");
     } catch (error) {
       alert("Error processing file. Make sure backend is running.");
@@ -65,18 +88,14 @@ function App() {
     }
   };
 
-  const clearHistory = () => {
-    localStorage.removeItem("fnolHistory");
-    setHistory([]);
-  };
-
-  const getRouteClass = (route) => {
-    if (!route) return "";
-    if (route.includes("Fast")) return "fast";
-    if (route.includes("Manual")) return "manual";
-    if (route.includes("Investigation")) return "investigation";
-    if (route.includes("Specialist")) return "specialist";
-    return "standard";
+  const clearHistory = async () => {
+    try {
+      await axios.delete(`${API_BASE_URL}/claims`);
+      setHistory([]);
+    } catch (error) {
+      alert("Unable to clear claim history. Make sure backend is running.");
+      console.error(error);
+    }
   };
 
   const fastClaims = history.filter(
@@ -95,7 +114,7 @@ function App() {
     (claim) => claim.recommendedRoute === "Specialist Queue"
   );
 
-  const ClaimsTable = ({ claims, type }) => {
+  const renderClaimsTable = (claims) => {
     if (claims.length === 0) {
       return <p className="empty-text">No claims found.</p>;
     }
@@ -130,7 +149,7 @@ function App() {
                     {claim.recommendedRoute}
                   </span>
                 </td>
-                <td>{claim.processedAt}</td>
+                <td>{formatProcessedAt(claim.processedAt)}</td>
               </tr>
             ))}
           </tbody>
@@ -305,7 +324,7 @@ function App() {
               </button>
             </div>
 
-            <ClaimsTable claims={history} />
+            {renderClaimsTable(history)}
           </section>
         )}
 
@@ -317,7 +336,7 @@ function App() {
               </h2>
             </div>
 
-            <ClaimsTable claims={fastClaims} />
+            {renderClaimsTable(fastClaims)}
           </section>
         )}
 
@@ -329,7 +348,7 @@ function App() {
               </h2>
             </div>
 
-            <ClaimsTable claims={investigationClaims} />
+            {renderClaimsTable(investigationClaims)}
           </section>
         )}
 

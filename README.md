@@ -7,11 +7,11 @@ An intelligent insurance claim processing system that extracts, validates, class
 # Features
 
 - Upload FNOL PDF/TXT documents
-- Automatic field extraction
+- Gemini-powered field extraction and claim routing with rule fallback
 - Missing field validation
 - Fraud keyword detection
 - Intelligent claim routing
-- Claim history storage
+- JSON database-backed claim history storage
 - Analytics dashboard
 - Modern React UI
 - FastAPI backend APIs
@@ -31,7 +31,9 @@ An intelligent insurance claim processing system that extracts, validates, class
 - FastAPI
 - Python
 - PyMuPDF
+- Google GenAI SDK
 - Regex-based extraction
+- JSON file database
 
 ---
 
@@ -64,7 +66,11 @@ fnol-project/
 │   ├── extractor.py
 │   ├── router.py
 │   ├── validator.py
+│   ├── database.py
+│   ├── llm_extractor.py
+│   ├── .env.example
 │   ├── requirements.txt
+│   ├── data/
 │   ├── uploads/
 │   └── sample_docs/
 │
@@ -111,6 +117,23 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Add Gemini API key
+
+Copy the example environment file:
+
+```bash
+copy .env.example .env
+```
+
+Then set your key in `backend/.env`:
+
+```text
+GEMINI_API_KEY=your_actual_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+If `GEMINI_API_KEY` is missing or a Gemini call fails, the backend automatically uses the existing regex extractor and rule-based router.
+
 ## Run backend server
 
 ```bash
@@ -127,6 +150,21 @@ Swagger docs:
 
 ```text
 http://127.0.0.1:8000/docs
+```
+
+Processed claims are stored in:
+
+```text
+backend/data/claims.json
+```
+
+Available claim history APIs:
+
+```text
+GET /claims
+DELETE /claims
+GET /llm-status
+POST /process-fnol
 ```
 
 ---
@@ -175,7 +213,17 @@ http://localhost:5173
   },
   "missingFields": [],
   "recommendedRoute": "Fast-track",
-  "reasoning": "Estimated damage is below ₹25,000."
+  "reasoning": "Estimated damage is below ₹25,000.",
+  "extractionMethod": "gemini",
+  "llmStatus": {
+    "usedGemini": true,
+    "model": "gemini-2.5-flash"
+  },
+  "routingMethod": "gemini",
+  "llmRoutingStatus": {
+    "usedGemini": true,
+    "model": "gemini-2.5-flash"
+  }
 }
 ```
 
@@ -195,8 +243,6 @@ http://localhost:5173
 # Future Improvements
 
 - OCR support for scanned documents
-- AI/LLM-based extraction
-- Database integration
 - Authentication system
 - Real-time analytics
 - Cloud deployment
