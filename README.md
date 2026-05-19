@@ -129,6 +129,12 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Run backend tests
+
+```bash
+python -m pytest
+```
+
 ## Add Gemini API key
 
 Copy the example environment file:

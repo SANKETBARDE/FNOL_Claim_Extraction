@@ -44,6 +44,7 @@ FORM_LABELS = {
     "Claim Type",
     "Contact Details",
     "Country",
+    "City, State, ZIP",
     "Date Prepared",
     "Date of Birth / FEIN",
     "Date/Time of Loss",
@@ -140,7 +141,7 @@ def collect_continued_value(lines, value_start_index):
     value_lines = []
 
     for line in lines[value_start_index:]:
-        if value_lines and is_known_label(line):
+        if is_known_label(line):
             break
 
         value_lines.append(line)
